@@ -67,3 +67,58 @@ h2, h3 {
 #navbar a:hover {
     color: #F7C64A;
 }
+
+/*shared sections*/
+
+.DOW,
+.aboutUsBrief,
+.aboutUs-section,
+.order-info,
+.input-container {
+    width: 88%;
+    margin: 40px auto;
+    border-radius: 8px;
+    border-top: 3px solid #F7C64A;
+}
+
+.DOW,
+.aboutUsBrief,
+.aboutUs-section {
+    max-width: 1150px;
+    padding: 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.DOW p,
+.aboutUsBrief p,
+.order-info p,
+.aboutUs-text p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.DOW img,
+.aboutUsBrief img,
+.order-info img {
+    width: 200px;
+    height: 220px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.DOW img,
+.aboutUsBrief img,
+.order-info img,
+.aboutUs-section img {
+    transition: transform 0.3s ease;
+}
+
+.DOW img:hover,
+.aboutUsBrief img:hover,
+.order-info img:hover,
+.aboutUs-section img:hover {
+    transform: translateY(-5px);
+}
