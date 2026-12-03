@@ -1,23 +1,69 @@
 extends layout
 
-block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+doctype html
+html
+    head
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Downtown Donuts
+        link(rel="stylesheet" href="style.css")
+        link(rel="icon" type="image/x-icon" href="DDlogo2.png")
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+    body
+        .ribbon
+            nav.navbar.navbar-expand-lg.bg-custom#navbar
+                .container-fluid
+                    ul.navbar-nav
+                        li.nav-item
+                            a.nav-link.active(aria-current="page" href="#") Home
+                        li.nav-item
+                            a.nav-link(href="aboutUs.html" target="_blank") Our Story
+                        li.nav-item
+                            a.nav-link(href="menu.html" target="_blank") Menu
+                        li.nav-item
+                            a.nav-link(href="feedback.html" target="_blank") Comments
+                        li.nav-item
+                            a.nav-link(href="#order") Order Online
+        #content.content
+            .content_container
+                .row
+                    .col-md-8
+                        h1 Downtown Donuts
+                        img.logo(src="DDlogo1.png" width="150" height="100")
+
+                        .content-section-white
+                            .DOW
+                                h2 Donut of the Week
+                                img(src="DDjellydicon.png" alt="Picture of PB&J donut")
+                                p
+                                    | Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                                    | sed do eiusmod tempor incididunt ut labore et dolore magna
+                                    | aliqua.
+
+                        .content-section-green
+                            .aboutUsBrief
+                                p
+                                    | Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                                    | sed do eiusmod tempor incididunt ut labore et dolore magna
+                                    | aliqua.
+                                a.about-button(href="aboutUs.html" target="_blank") Our Story
+                                img(src="DDcoffeeicon.png" alt="Picture of coffee")
+                        .content-section-white
+                            .order-info#order
+                                .order-links
+                                    a(href="https://www.ubereats.com/?utm_source=AdWords_Brand&utm_campaign=CM2199893-search-google-brand_1_-99_US-National_e_web_acq_cpc_en_T1_Generic_BM_uber%20eats_kwd-125079392186_793980624871_191677091749_e_c&campaign_id=18201757191&adg_id=191677091749&fi_id=&match=e&net=g&dev=c&dev_m=&ad_id=793980624871&cre=793980624871&kwid=kwd-125079392186&kw=uber%20eats&placement=&tar=&gclsrc=aw.ds&gad_source=1&gad_campaignid=18201757191&gbraid=0AAAAADi-0CgFaMBWRt7937jMKJxSb0n7M&gclid=CjwKCAiA5Y_YBhBbEiwAK5Dl7YJuj8DAlNiTIlvxkbvAMWb9-3qGXftOXqWos8uNG_rQJnToDCpO8hoC3VoQAvD_BwE" target="_blank")
+                                        | Order from Uber Eats
+                                    br
+                                    a(href="https://www.doordash.com/?ignore_splash_experience=true&gclsrc=aw.ds&&utm_source=Google&utm_medium=SEMb&utm_campaign=CX_US_SE_SB_GO_ACQ_TETXXX_9256288225_RSTRNT_+BR_ACQ_INMKT_GenDeliveryxx_EVG_CPAx_EPX_COUSA_EN_EN_X_DOOR_GO_SE_TXT_XXXXXXXXXX&utm_term=doordash&utm_content=176836934629&kclickid=_k_CjwKCAiA5Y_YBhBbEiwAK5Dl7aT5y147k5THdj8Qrl7TRyWFxMAXVqMl_9g7IQO_rRlewB61eV5eLRoClrcQAvD_BwE_k_&utm_adgroup_id=176836934629&utm_creative_id=742508394378&utm_keyword_id=kwd-63454401416&gad_source=1&gad_campaignid=9256288225&gbraid=0AAAAADemgEvauL6UCrc487ZqHQJV2ZEnE&gclid=CjwKCAiA5Y_YBhBbEiwAK5Dl7aT5y147k5THdj8Qrl7TRyWFxMAXVqMl_9g7IQO_rRlewB61eV5eLRoClrcQAvD_BwE" target="_blank")
+                                        | Order from DoorDash
+                                    br
+                                    a(href="https://www.grubhub.com/?utm_source=google&utm_medium=cpc&utm_campaign=diner_gh_search_google_kw_orders_brand_coreexact_nat_x_acct_id-3329632822:camp_id-24367748610:adgroup_id-202208081478:kwd-4961869853:creative_id-828556526788:ext_id-:matchtype_id-e:network-g:device-c:loc_interest-:loc_physical-9190273&utm_term=grubhub&utm_content=acct_id-3329632822:camp_id-24367748610:adgroup_id-202208081478:kwd-4961869853:creative_id-828556526788:ext_id-:matchtype_id-e:network-g:device-c:loc_interest-:loc_physical-9190273&gclsrc=aw.ds&gad_source=1&gad_campaignid=24367748610&gbraid=0AAAAADrXjwZH6hFAOMKnehwstISFtKX8g&gclid=CjwKCAiA5Y_YBhBbEiwAK5Dl7bwGncNSAECsfeReP2l_j8oo8CfYoksAp-9ppdqEUWN0InwHt6onwxoCquYQAvD_BwE" target="_blank")
+                                        | Order from GrubHub
+                                img(src="DDdonuticon.png" alt="Picture of donut")
+        footer.contact_container
+            h3 Open Daily
+            p Mon-Fri 6AM-6PM Sat-Sun 7AM-4PM
+            h3 Contact
+            p 555-867-5309
+            h3 Address
+            p 123 Main St, Downtown
+
