@@ -35,3 +35,35 @@ h2, h3 {
     display: block;
     margin: 0 auto;
 }
+
+/*nav bar*/
+
+.ribbon {
+    background-color: #10291D;
+    border-bottom: 3px solid #F7C64A;
+    padding: 18px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#navbar ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#navbar a {
+    color: #F7F7F7;
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#navbar a:hover {
+    color: #F7C64A;
+}
