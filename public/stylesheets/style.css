@@ -243,3 +243,89 @@ h2, h3 {
     border-radius: 8px;
     flex-shrink: 0;
 }
+
+/*menu page*/
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-container img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*feedback page*/
+
+.input-container {
+    max-width: 750px;
+    padding: 40px;
+    background-color: white;
+    color: #10291D;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.input-container h2 {
+    color: #10291D;
+    font-size: 25px;
+    text-align: center;
+    margin-top: 0;
+}
+
+.input-container p {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    background-color: #F7F7F7;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #10291D;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.feedback-button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.feedback-button:hover {
+    background-color: #10291D;
+    color: #F7F7F7;
+}
