@@ -329,3 +329,111 @@ h2, h3 {
     background-color: #10291D;
     color: #F7F7F7;
 }
+
+/*footer*/
+
+.contact_container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background-color: #10291D;
+    color: #F7F7F7;
+    padding: 40px 5%;
+    margin-top: 60px;
+    border-top: 3px solid #F7C64A;
+}
+
+.contact-item {
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+}
+
+.contact_container h3 {
+    color: #F7C64A;
+    margin-bottom: 12px;
+}
+
+.contact_container p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/*mobile responsivness*/
+
+@media (max-width: 700px) {
+
+    #navbar ul {
+        flex-wrap: wrap;
+        gap: 15px 25px;
+    }
+
+    #navbar a {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 65px;
+    }
+
+    .DOW,
+    .aboutUsBrief,
+    .aboutUs-section,
+    .aboutUs-section.reverse {
+        flex-direction: column;
+        text-align: center;
+        width: 92%;
+        padding: 25px;
+    }
+
+    .DOW img,
+    .aboutUsBrief img {
+        max-width: 100%;
+    }
+
+    .aboutUs-section img {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+
+    .aboutUs-text {
+        width: 100%;
+    }
+
+    .order-info {
+        width: 92%;
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .order-info a,
+    .order-info img {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .order-info img {
+        width: 70%;
+    }
+
+    .order-links {
+        width: 100%;
+    }
+
+    .contact_container {
+        flex-direction: column;
+    }
+
+    .input-container {
+        width: 92%;
+        padding: 25px;
+    }
+
+    .input-container h2 {
+        font-size: 21px;
+    }
+}
