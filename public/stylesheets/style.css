@@ -168,3 +168,45 @@ h2, h3 {
     background-color: #F7F7F7;
     transform: translateY(-2px);
 }
+
+/*order inforamtion*/
+
+.order-info {
+    max-width: 1150px;
+    padding: 20px;
+    background-color: white;
+    color: #10291D;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.order-info a {
+    grid-column: 1;
+    display: block;
+    width: 240px;
+    padding: 12px 10px;
+    border: 1px solid #10291D;
+}
+
+.order-info a:hover {
+    background-color: #10291D;
+    color: #F7F7F7;
+}
+
+.order-info img {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: 70%;
+    height: auto;
+}
+
+.order-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 45%;
+}
