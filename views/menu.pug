@@ -1,0 +1,35 @@
+
+doctype html
+html
+    head
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Downtown Donuts
+        link(rel="stylesheet" href="style.css")
+        link(rel="icon" type="image/x-icon" href="DDlogo2.png")
+
+    body
+        .ribbon
+            nav.navbar.navbar-expand-lg.bg-custom#navbar
+                .container-fluid
+                    ul.navbar-nav
+                        li.nav-item
+                            a.nav-link(href="index.html" target="_blank") Home
+                        li.nav-item
+                            a.nav-link(href="aboutUs.html" target="_blank") Our Story
+                        li.nav-item
+                            a.nav-link.active(aria-current="page" href="#") Menu
+                        li.nav-item
+                            a.nav-link(href="feedback.html" target="_blank") Comments
+
+        .menu-container
+            img.menuPT1(src="DDMenu1.png" alt="First page of the menu" width="800" height="1100")
+            img.menuPT2(src="DDMenu2.png" alt="Second page of the menu" width="800" height="1100")
+
+        footer.contact_container
+            h3 Open Daily
+            p Mon-Fri 6AM-6PM Sat-Sun 7AM-4PM
+            h3 Contact
+            p 555-867-5309
+            h3 Address
+            p 123 Main St, Downtown
+            p
