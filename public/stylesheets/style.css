@@ -122,3 +122,24 @@ h2, h3 {
 .aboutUs-section img:hover {
     transform: translateY(-5px);
 }
+
+/*home page*/
+
+.DOW {
+    background-color: white;
+    color: #000;
+}
+
+.DOW h2 {
+    color: #10291D;
+}
+
+.aboutUsBrief {
+    background-color: #10291D;
+    color: #F7F7F7;
+}
+
+.aboutUsBrief h2,
+.aboutUs-section.reverse h2 {
+    color: #F7C64A;
+}
