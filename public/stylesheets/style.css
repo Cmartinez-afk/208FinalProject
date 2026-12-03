@@ -210,3 +210,36 @@ h2, h3 {
     gap: 15px;
     width: 45%;
 }
+
+/*about us page*/
+
+.aboutUs-section {
+    background-color: white;
+    color: #10291D;
+}
+
+.aboutUs-section.reverse {
+    flex-direction: row-reverse;
+    background-color: #10291D;
+    color: #F7F7F7;
+}
+
+.aboutUs-text {
+    flex: 1;
+}
+
+.aboutUs-text h2 {
+    color: #10291D;
+    font-size: 27px;
+    font-weight: 600;
+    margin: 0 0 20px;
+}
+
+.aboutUs-section img {
+    width: 40%;
+    max-width: 400px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
