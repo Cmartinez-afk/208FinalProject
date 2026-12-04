@@ -1,39 +1,75 @@
+
 extends layout
 
 block content
-        .ribbon
-            nav.navbar.navbar-expand-lg.bg-custom#navbar
-                .container-fluid
-                    ul.navbar-nav
-                        li.nav-item
-                            a.nav-link(href="/") Home
-                        li.nav-item
-                            a.nav-link(href="/aboutUs") Our Story
-                        li.nav-item
-                            a.nav-link(href="/menu") Menu
-                        li.nav-item
-                            a.nav-link(aria-current="page" href="/") Comments
+    .ribbon
+        nav.navbar.navbar-expand-lg.bg-custom#navbar
+            .container-fluid
+                ul.navbar-nav
+                    li.nav-item
+                        a.nav-link(href="/") Home
+                    li.nav-item
+                        a.nav-link(href="/aboutUs") Our Story
+                    li.nav-item
+                        a.nav-link(href="/menu") Menu
+                    li.nav-item
+                        a.nav-link.active(aria-current="page" href="/feedback") Comments
 
-        .input-container
-            h2 We'd Love to Hear From You!
-            p Leave some feedback or share your favorite D.D. flavor.
+    .input-container
+        h2 We'd Love to Hear From You!
+        p Leave some feedback or share your favorite D.D. flavor.
 
-            form
-                .form-group
-                    label(for="commenter") Name:
-                    input(type="text" id="commenter" name="commenter" placeholder="Enter your name")
-                    br
+        form(action="/feedback" method="POST")
+            .form-group
+                label(for="commenter") Name:
+                input(
+                    type="text"
+                    id="commenter"
+                    name="commenter"
+                    placeholder="Enter your name"
+                )
 
-                    label(for="comment") Comment:
-                    textarea(id="comment" name="comment" rows="5" placeholder="Tell us what you think...")
+                if nameError
+                    .error-box#nameError Please enter your name.
 
-                button.feedback-button(type="submit") Submit Feedback
+                br
 
-        footer.contact_container
-            h3 Open Daily
-            p Mon-Fri 6AM-6PM Sat-Sun 7AM-4PM
-            h3 Contact
-            p 555-867-5309
-            h3 Address
-            p 123 Main St, Downtown
-            p
+                label(for="comment") Comment:
+                textarea(
+                    id="comment"
+                    name="comment"
+                    rows="5"
+                    placeholder="Tell us what you think..."
+                )
+
+            button.feedback-button(type="submit") Submit Feedback
+
+    .comments-container
+        h2 Community Feed
+
+        if comments && comments.length > 0
+            each item in comments
+                .comment-box
+                    h3= item.commenter
+                    p= item.comment
+                    small= item.created_at
+
+            .pagination
+                if currentPage > 1
+                    a(href="/feedback?page=" + (currentPage - 1)) Previous
+
+                span Page #{currentPage} of #{totalPages}
+
+                if currentPage < totalPages
+                    a(href="/feedback?page=" + (currentPage + 1)) Next
+
+        else
+            p No comments have been submitted yet. Be the first!
+
+    footer.contact_container
+        h3 Open Daily
+        p Mon-Fri 6AM-6PM Sat-Sun 7AM-4PM
+        h3 Contact
+        p 555-867-5309
+        h3 Address
+        p 123 Main St, Downtown
